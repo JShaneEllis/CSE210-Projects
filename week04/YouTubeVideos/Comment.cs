@@ -11,6 +11,13 @@ public class Comment
        _comments.Add(new Comment {_name= name, _comment = comment});
 
     }
+    public int GetnumberComments()
+    {
+       
+        return _comments.Count;
+    }
+    
+
     public string GetDisplayText()
     {
             
