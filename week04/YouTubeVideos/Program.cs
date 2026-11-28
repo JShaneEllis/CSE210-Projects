@@ -20,8 +20,33 @@ class Program
         Console.WriteLine($"{display}"); 
         Console.WriteLine($"{displayComment}");
 
+        Video v2 = new Video();
+        v2._author = "Shane Ellis";
+        v2._title = "How to program in C#.";
+        v2._lenght = 240;
+        Comment c2 = new Comment();
+        c2.AddComment("Brittany Kay", "I like your video style");
+        c2.AddComment("Eliza Penfold", "I like how you presented things.");
+        c2.AddComment("Noah Ellis","Please make more videos.");
         
+        display = v2.GetDisplayText();
+        displayComment = c2.GetDisplayText();
+        Console.WriteLine($"{display}"); 
+        Console.WriteLine($"{displayComment}");
         
+         Video v3 = new Video();
+        v3._author = "Ethan Ellis";
+        v3._title = "How to program in python.";
+        v3._lenght = 240;
+        Comment c3 = new Comment();
+        c3.AddComment("Kate Kay", "The way your voice is, I could listen all day.");
+        c3.AddComment("Gabe Ellis", "What kind of equment do you use?");
+        c3.AddComment("Emery Fray","Please make a video about lists.");
+        
+        display = v3.GetDisplayText();
+        displayComment = c3.GetDisplayText();
+        Console.WriteLine($"{display}"); 
+        Console.WriteLine($"{displayComment}");
         
     }
 }
