@@ -40,7 +40,7 @@ class Program
         Video v3 = new Video();
         v3._author = "Ethan Ellis";
         v3._title = "How to program in python.";
-        v3._lenght = 240;
+        v3._lenght = 440;
         Comment c3 = new Comment();
         c3.AddComment("Kate Kay", "The way your voice is, I could listen all day.");
         c3.AddComment("Gabe Ellis", "What kind of equment do you use?");
