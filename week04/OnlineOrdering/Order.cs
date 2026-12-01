@@ -34,7 +34,15 @@ public class Order()
             {                
                 productTotal += _products[i].GetTotal();
             }         
-            
+            bool usa = (_customer[0].Usa());
+            if (usa)
+            {
+                productTotal += 5;
+            }
+            else
+            {
+                productTotal += 35;  
+            }
             return (display, productTotal);
     }
     public string ShippingLabel()

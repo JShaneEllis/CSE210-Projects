@@ -10,7 +10,14 @@ public class Customer
         }
     public bool Usa()
     {
-        return true;
+         if (_address.GetUsa())
+        {
+           return true;
+        }
+        else
+        {
+            return false;  
+        }
     }
     public string GetLabel()
     {
