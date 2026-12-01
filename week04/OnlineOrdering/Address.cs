@@ -13,17 +13,20 @@ public class Address
         _zipcode = zipcode;
         _country = country;
     }
-    public void GetUsa()
+    public bool GetUsa()
     {
-        if (_country == "USA")
+        if (string.Equals(_country, "usa", StringComparison.OrdinalIgnoreCase))
         {
-                    
+            return true;            
         }
+        return false;
     }
 
-    public string GetDisplayAddress()
+
+    public string GetAddress()
     {
-        return "";
+        string display = $"{_street}\n{_city} {_state} {_zipcode} {_country}";
+        return display;
     }
 
 

@@ -1,6 +1,16 @@
 public class Order()
 {
+    
     public List<Product> _products = new List<Product>();
+    public List<Customer> _customer = new List<Customer>();
+    public void AddProduct(Product product)
+    {
+        _products.Add(product);        
+    }
+    public void AddCustomer(Customer customer)
+    {
+        _customer.Add(customer);
+    }
     public float Total()
     {
         return 0;   
@@ -22,17 +32,15 @@ public class Order()
              
             for ( int i = 0; i < _products.Count; i ++)
             {                
-            productTotal += _products[i].GetTotal();
+                productTotal += _products[i].GetTotal();
             }         
+            
             return (display, productTotal);
     }
     public string ShippingLabel()
     {
-        return "";
-    }
-    public void AddProduct(Product product)
-    {
-        _products.Add(product);        
+        string label = _customer[0].GetLabel(); 
+        return label;
     }
      
 
