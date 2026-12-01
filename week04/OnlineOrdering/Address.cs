@@ -21,8 +21,6 @@ public class Address
         }
         return false;
     }
-
-
     public string GetAddress()
     {
         string display = $"{_street}\n{_city} {_state} {_zipcode} {_country}";

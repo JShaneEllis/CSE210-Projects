@@ -1,6 +1,5 @@
 public class Order()
 {
-    
     public List<Product> _products = new List<Product>();
     public List<Customer> _customer = new List<Customer>();
     public void AddProduct(Product product)
@@ -28,13 +27,12 @@ public class Order()
             {
                 text += "\n" + _products[i].GetDisplay();    
                 display = $"{text}";
-            }         
-             
+            }          
             for ( int i = 0; i < _products.Count; i ++)
             {                
                 productTotal += _products[i].GetTotal();
             }         
-            bool usa = (_customer[0].Usa());
+            bool usa = _customer[0].Usa();
             if (usa)
             {
                 productTotal += 5;

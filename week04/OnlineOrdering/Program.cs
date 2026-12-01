@@ -17,7 +17,6 @@ class Program
         o1.AddProduct(p2);
         (label, total) = o1.PackingLabel();
         Console.Clear();
-        //Console.WriteLine();
         Console.WriteLine($"{label}");
         Console.WriteLine($"Total: {total:C}\n");
         shippingLabel = o1.ShippingLabel();
@@ -38,9 +37,6 @@ class Program
         Console.WriteLine($"{label}");
         Console.WriteLine($"Total: {total:C}\n");
         shippingLabel = o2.ShippingLabel();
-        Console.WriteLine($"{shippingLabel}");    
-
-
-
+        Console.WriteLine($"{shippingLabel}");   
     }
 }
