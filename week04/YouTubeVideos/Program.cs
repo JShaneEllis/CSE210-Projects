@@ -1,10 +1,8 @@
 using System;
-
 class Program
 {
     static void Main(string[] args)
     {
-        
         Video v1 = new Video();
         v1._author = "Justin Kay";
         v1._title = "How to read a report.";
