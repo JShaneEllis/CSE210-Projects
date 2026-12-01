@@ -1,0 +1,40 @@
+public class Order()
+{
+    public List<Product> _products = new List<Product>();
+    public float Total()
+    {
+        return 0;   
+    }
+    public bool Usa()
+    {        
+        return true;
+    }
+    public (string, float) PackingLabel()
+    {
+        string text = "";        
+        string display = "";
+            float productTotal = 0;
+            for ( int i = 0; i < _products.Count; i ++)
+            {
+                text += "\n" + _products[i].GetDisplay();    
+                display = $"{text}";
+            }         
+             
+            for ( int i = 0; i < _products.Count; i ++)
+            {                
+            productTotal += _products[i].GetTotal();
+            }         
+            return (display, productTotal);
+    }
+    public string ShippingLabel()
+    {
+        return "";
+    }
+    public void AddProduct(Product product)
+    {
+        _products.Add(product);        
+    }
+     
+
+
+}
