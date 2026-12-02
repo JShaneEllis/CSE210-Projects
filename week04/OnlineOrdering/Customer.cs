@@ -1,14 +1,15 @@
 public class Customer
-{   private string _name;
+{
+    private string _name;
     private Address _address;
     public Customer(string name, Address address)
-        {
-            _name = name;
-            _address = address;
-        }
+    {
+        _name = name;
+        _address = address;
+    }
     public bool Usa()
     {
-         if (_address.GetUsa())
+        if (_address.GetUsa())
         {
            return true;
         }
@@ -23,9 +24,9 @@ public class Customer
         return $"{_name}\n{address}";
     }
     public string GetAddress()
-        {
-           string address = _address.GetAddress();
-           return address;
-        }
+    {
+        string address = _address.GetAddress();
+        return address;
+    }
 
 }

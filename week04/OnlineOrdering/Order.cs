@@ -22,26 +22,26 @@ public class Order()
     {
         string text = "";        
         string display = "";
-            float productTotal = 0;
-            for ( int i = 0; i < _products.Count; i ++)
-            {
-                text += "\n" + _products[i].GetDisplay();    
-                display = $"{text}";
-            }          
-            for ( int i = 0; i < _products.Count; i ++)
-            {                
-                productTotal += _products[i].GetTotal();
-            }         
-            bool usa = _customer[0].Usa();
-            if (usa)
-            {
-                productTotal += 5;
-            }
-            else
-            {
-                productTotal += 35;  
-            }
-            return (display, productTotal);
+        float productTotal = 0;
+        for ( int i = 0; i < _products.Count; i ++)
+        {
+            text += "\n" + _products[i].GetDisplay();    
+            display = $"{text}";
+        }          
+        for ( int i = 0; i < _products.Count; i ++)
+        {                
+            productTotal += _products[i].GetTotal();
+        }         
+        bool usa = _customer[0].Usa();
+        if (usa)
+        {
+            productTotal += 5;
+        }
+        else
+        {
+            productTotal += 35;  
+        }
+        return (display, productTotal);
     }
     public string ShippingLabel()
     {
