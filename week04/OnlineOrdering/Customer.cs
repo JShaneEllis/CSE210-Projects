@@ -28,5 +28,4 @@ public class Customer
         string address = _address.GetAddress();
         return address;
     }
-
 }

@@ -9,7 +9,6 @@ public class Product
         float total =  _price * _quanity;
         return total;
     }
-
     public Product(string productName, string productId, float price, float quanity)
     {
         _productName = productName;
@@ -22,7 +21,5 @@ public class Product
         string display = $"{_productName} # {_productId} qty: {_quanity} {_price:C}";             
         return display;
     }
-
-
 
 }

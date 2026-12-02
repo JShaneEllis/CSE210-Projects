@@ -48,7 +48,5 @@ public class Order()
         string label = _customer[0].GetLabel(); 
         return label;
     }
-     
-
 
 }
