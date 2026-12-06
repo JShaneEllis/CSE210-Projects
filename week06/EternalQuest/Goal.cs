@@ -1,10 +1,13 @@
 public abstract class Goal
 {
-    private string _shortName;
-    private string _description;
-    private string _points;
-    public Goal(string name, string descreption, string points)
+    protected string _typeGoal;
+    protected string _shortName;
+    protected string _description;
+    protected string _points;
+    protected bool _iscomplete;
+    public Goal(string typeGoal, string name, string descreption, string points, bool isComplete)
     {
+        _typeGoal = typeGoal;
         _shortName = name;
         _description = descreption;
         _points = points;

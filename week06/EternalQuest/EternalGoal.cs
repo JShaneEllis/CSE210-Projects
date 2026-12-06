@@ -1,6 +1,6 @@
 public class EternalGoals : Goal
 {
-    public EternalGoals(string name, string descreption, string points) : base(name, descreption, points)
+    public EternalGoals(string typeGoal, string name, string descreption, string points, bool isComplete = false) : base(typeGoal, name, descreption, points, isComplete)
     {
         
     }
