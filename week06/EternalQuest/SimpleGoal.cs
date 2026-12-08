@@ -13,10 +13,15 @@ public class SimpleGoal : Goal
     public override void RecordEvent()
     {
         
+        _iscomplete = true;
+        
     }
     public override bool IsComplete()
     {
-        _isComplete = false;
+        if (_iscomplete)
+        {
+            return true;
+        }
         return false;
     }
     public override string GetStringRepresentation()

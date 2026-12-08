@@ -18,7 +18,8 @@ public abstract class Goal
     public virtual string GetDetailsString()
     {
        string checkBox = "";
-       if (_iscomplete)
+       bool done = IsComplete();
+       if (done)
         {
             checkBox = "[x]";
         }
@@ -31,8 +32,15 @@ public abstract class Goal
        return detail;
     }
     public abstract string GetStringRepresentation();
-
-    
+    public string GetName()
+    {
+        return _shortName;
+    }
+    public virtual int GetPoints()
+    {
+       
+        return _points;
+    }
     
 
 }

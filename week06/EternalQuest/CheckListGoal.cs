@@ -14,15 +14,32 @@ public class CheckListGoal : Goal
 
     public override void RecordEvent()
     {
-        
+        _amountCompleted += + 1;
+        IsComplete();
+
     }
     public override bool IsComplete()
     {
+        if (_target == _amountCompleted)
+        {
+            return true;
+        }
         return false;
     }
     public override string GetDetailsString()
     {
-        return base.GetDetailsString();
+         string checkBox = "";
+       if (IsComplete())
+        {
+            checkBox = "[x]";
+        }
+        else
+        {
+            checkBox = "[ ]";
+        }
+
+       string detail = $"{checkBox} {_shortName} ({_description}) --- Currently completed: {_amountCompleted}/{_target}";
+       return detail;
     }
     
     public override string GetStringRepresentation()
@@ -30,6 +47,10 @@ public class CheckListGoal : Goal
         string list = $"{_typeGoal}:{_shortName},{_description},{_points},{_bonus},{_target},{_amountCompleted}";
         return list;
     }
-    
+    public override int GetPoints()
+    {
+        return IsComplete() ? _points + _bonus : _points;
+
+    }
 
 }

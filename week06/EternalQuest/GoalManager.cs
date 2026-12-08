@@ -2,11 +2,11 @@ public class GoalManager
 {
     public List<Goal> _goals = new List<Goal>();
 
-    private int _score;
+    private int _score = 0;
 
     public GoalManager()
     {
-        
+         
     }
     public void Start()
     {
@@ -43,7 +43,7 @@ public class GoalManager
             }
             if (menu == "5")
             {
-                RecordEvent();       
+                RecordEvent();
             }
             if (menu == "6")
             {
@@ -55,7 +55,6 @@ public class GoalManager
 
     public void DisplayPlayerInfo()
     {
-        _score = 0;
         Console.WriteLine($"\nYou have {_score} points.\n");
     }
     public void ListGoalNames()
@@ -121,9 +120,9 @@ public class GoalManager
         Console.Write($"What is the amout of points associated with this goal? ");
         int points = int.Parse(Console.ReadLine());
         Console.Write($"How many times does this goal need to be accomplished for a bonus? ");
-        int bonus = int.Parse(Console.ReadLine());
+        int target = int.Parse(Console.ReadLine());
         Console.Write($"What is the Bonus for accomplishing it that many times? ");
-        int target =  int.Parse(Console.ReadLine());
+        int bonus =  int.Parse(Console.ReadLine());
         CheckListGoal checkListGoal = new CheckListGoal("CheckListGoal", name, description, points, bonus, target, amountCompleted);
         string listString =  checkListGoal.GetStringRepresentation();
         _goals.Add(checkListGoal);
@@ -132,7 +131,20 @@ public class GoalManager
     }
     public void RecordEvent()
     {
-        
+        int goalNumber = 1;
+        Console.WriteLine($"The goals are:");
+        foreach (Goal g in _goals)
+        {
+            string detail = g.GetName();
+            Console.WriteLine($"{goalNumber}. {detail}");
+            goalNumber++;
+        }
+            Console.Write($"Which goal did you accomplish? ");
+            int index = int.Parse(Console.ReadLine());
+            _goals[index - 1].RecordEvent();
+            int points = _goals[index-1].GetPoints();
+            _score += points;
+
     }
     public void SaveGoals()
     {
