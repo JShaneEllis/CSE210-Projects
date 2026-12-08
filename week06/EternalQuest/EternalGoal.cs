@@ -1,8 +1,11 @@
-public class EternalGoals : Goal
+public class EternalGoal : Goal
 {
-    public EternalGoals(string typeGoal, string name, string descreption, string points, bool isComplete = false) : base(typeGoal, name, descreption, points, isComplete)
+    public EternalGoal(string typeGoal, string name, string descreption, int points) : base(typeGoal, name, descreption, points)
     {
-        
+        _typeGoal = typeGoal;        
+        _shortName = name;
+        _description = descreption;
+        _points = points;
     }
     public override void RecordEvent()
     {
@@ -14,7 +17,8 @@ public class EternalGoals : Goal
     }
     public override string GetStringRepresentation()
     {
-        return "";
+        string list = $"{_typeGoal}:{_shortName},{_description},{_points}";
+        return list;
     }
 
 }

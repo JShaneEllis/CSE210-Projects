@@ -10,10 +10,11 @@ public class GoalManager
     }
     public void Start()
     {
+        Console.Clear();
         string menu = "";
         while (menu != "6")
         {
-            Console.Clear();
+            DisplayPlayerInfo();
             Console.WriteLine($"Menu Options:");
             Console.WriteLine($"  1. Create New Goal");
             Console.WriteLine($"  2. List Goals");
@@ -29,6 +30,7 @@ public class GoalManager
             }
             if (menu == "2")
             {
+                Console.WriteLine();
                 ListGoalDetails();
             }
             if (menu == "3")
@@ -45,7 +47,7 @@ public class GoalManager
             }
             if (menu == "6")
             {
-                Console.WriteLine($"\nThank you for setting goals.");
+                Console.WriteLine($"\nThank you for setting goals.\n");
             }
         
         }
@@ -54,7 +56,7 @@ public class GoalManager
     public void DisplayPlayerInfo()
     {
         _score = 0;
-        Console.WriteLine($"You have {_score} points.");    
+        Console.WriteLine($"\nYou have {_score} points.\n");
     }
     public void ListGoalNames()
     {
@@ -68,33 +70,64 @@ public class GoalManager
     }    
     public void ListGoalDetails()
     {
-        
+        foreach (Goal g in _goals)
+        {
+            string detail = g.GetDetailsString();
+            Console.WriteLine($"{detail}");
+        }
     }
     public void CreateGoals()
     {
         string menu = ""; 
         menu = Console.ReadLine();  
+        //SimpleGoal
         if (menu == "1")
-        {
-        
+        { 
         Console.Write($"What is the name of your goal? ");
         string name = Console.ReadLine();
         Console.Write($"What is a short description of it? ");
         string description = Console.ReadLine();
         Console.Write($"What is the amout of points associated with this goal? ");
-        string points = Console.ReadLine();
+        int points = int.Parse(Console.ReadLine());
         SimpleGoal simpleGoal = new SimpleGoal("SimpleGoal", name, description, points);
         string listString =  simpleGoal.GetStringRepresentation();
         _goals.Add(simpleGoal);
+        Console.WriteLine();
+        }
 
-        }
         if (menu == "2")
+        // EternalGoal
         {
-            CreateGoals();
+        Console.Write($"What is the name of your goal? ");
+        string name = Console.ReadLine();
+        Console.Write($"What is a short description of it? ");
+        string description = Console.ReadLine();
+        Console.Write($"What is the amout of points associated with this goal? ");
+        int points = int.Parse(Console.ReadLine());
+        EternalGoal eternalGoal = new EternalGoal("EternalGoal", name, description, points);
+        string listString =  eternalGoal.GetStringRepresentation();
+        _goals.Add(eternalGoal);
+        Console.WriteLine();
         }
+        
         if (menu == "3")
+        // CheckListGoal
         {
-             CreateGoals();
+        int amountCompleted = 0;
+        Console.Write($"What is the name of your goal? ");
+        string name = Console.ReadLine();
+        Console.Write($"What is a short description of it? ");
+        string description = Console.ReadLine();
+        Console.Write($"What is the amout of points associated with this goal? ");
+        int points = int.Parse(Console.ReadLine());
+        Console.Write($"How many times does this goal need to be accomplished for a bonus? ");
+        int bonus = int.Parse(Console.ReadLine());
+        Console.Write($"What is the Bonus for accomplishing it that many times? ");
+        int target =  int.Parse(Console.ReadLine());
+        CheckListGoal checkListGoal = new CheckListGoal("CheckListGoal", name, description, points, bonus, target, amountCompleted);
+        string listString =  checkListGoal.GetStringRepresentation();
+        _goals.Add(checkListGoal);
+        Console.WriteLine();
         }  
     }
     public void RecordEvent()

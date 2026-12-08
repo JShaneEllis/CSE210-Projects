@@ -4,8 +4,9 @@ public class CheckListGoal : Goal
     private int _target;
     private int _bonus;
     
-    public CheckListGoal(string typeGoal,string name, string descreption, string points, int bonus, int target, int amountCompleted, bool isComplete = false) : base(typeGoal, name, descreption, points, isComplete)
+    public CheckListGoal(string typeGoal,string name, string descreption, int points, int bonus, int target, int amountCompleted, bool isComplete = false) : base(typeGoal, name, descreption, points, isComplete)
     {
+        _typeGoal = typeGoal;
         _target = target;
         _bonus = bonus;
         _amountCompleted = amountCompleted;
@@ -26,7 +27,8 @@ public class CheckListGoal : Goal
     
     public override string GetStringRepresentation()
     {
-        return "";
+        string list = $"{_typeGoal}:{_shortName},{_description},{_points},{_bonus},{_target},{_amountCompleted}";
+        return list;
     }
     
 

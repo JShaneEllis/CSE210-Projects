@@ -1,13 +1,13 @@
 public class SimpleGoal : Goal
 {
     bool _isComplete;
-    public SimpleGoal(string typeGoal, string name, string descreption, string points, bool isComplet = false) : base(typeGoal, name, descreption, points, isComplet)
+    public SimpleGoal(string typeGoal, string name, string descreption, int points, bool isComplete = false) : base(typeGoal, name, descreption, points, isComplete)
     {
+        _typeGoal = typeGoal;
         _shortName = name;
         _description = descreption;
         _points = points;
-        _typeGoal = typeGoal;
-        _isComplete = isComplet;
+        _isComplete = isComplete;
         GetStringRepresentation();
     }
     public override void RecordEvent()
