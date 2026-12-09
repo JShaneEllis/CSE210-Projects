@@ -27,7 +27,6 @@ public abstract class Goal
         {
             checkBox = "[ ]";
         }
-
        string detail = $"{checkBox} {_shortName} ({_description})";
        return detail;
     }
@@ -37,10 +36,7 @@ public abstract class Goal
         return _shortName;
     }
     public virtual int GetPoints()
-    {
-       
+    {  
         return _points;
     }
-    
-
 }
