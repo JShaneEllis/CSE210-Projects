@@ -1,0 +1,4 @@
+35
+SimpleGoal,Shower,Shower today,10,True
+EternalGoal,Home work,Do home work every day.,25
+CheckListGoal,SShower Daily,Take a shower every day.,10,100,2,0

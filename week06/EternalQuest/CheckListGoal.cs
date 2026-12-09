@@ -44,7 +44,7 @@ public class CheckListGoal : Goal
     
     public override string GetStringRepresentation()
     {
-        string list = $"{_typeGoal}:{_shortName},{_description},{_points},{_bonus},{_target},{_amountCompleted}";
+        string list = $"{_typeGoal},{_shortName},{_description},{_points},{_bonus},{_target},{_amountCompleted}";
         return list;
     }
     public override int GetPoints()

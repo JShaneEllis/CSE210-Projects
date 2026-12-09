@@ -13,12 +13,12 @@ public class SimpleGoal : Goal
     public override void RecordEvent()
     {
         
-        _iscomplete = true;
-        
+        _isComplete = true;
+
     }
     public override bool IsComplete()
     {
-        if (_iscomplete)
+        if (_isComplete)
         {
             return true;
         }
@@ -26,7 +26,7 @@ public class SimpleGoal : Goal
     }
     public override string GetStringRepresentation()
     {
-        string list = $"{_typeGoal}:{_shortName},{_description},{_points},{_isComplete}";
+        string list = $"{_typeGoal},{_shortName},{_description},{_points},{_isComplete}";
         return list;
     }
 

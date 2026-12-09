@@ -17,7 +17,7 @@ public class EternalGoal : Goal
     }
     public override string GetStringRepresentation()
     {
-        string list = $"{_typeGoal}:{_shortName},{_description},{_points}";
+        string list = $"{_typeGoal},{_shortName},{_description},{_points}";
         return list;
     }
 

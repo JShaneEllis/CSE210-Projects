@@ -144,15 +144,75 @@ public class GoalManager
             _goals[index - 1].RecordEvent();
             int points = _goals[index-1].GetPoints();
             _score += points;
-
+            Console.WriteLine($"Congraulations! You now have earned {points} points");
+            Console.WriteLine($" You now have {_score} points");
     }
     public void SaveGoals()
     {
-        
+        Console.Write($"What is the file name for you goal file? ");
+        string fileName = Console.ReadLine();
+
+        using (StreamWriter outputFile = new StreamWriter(fileName))
+        {
+            outputFile.WriteLine($"{_score}");
+            foreach (Goal g in _goals)
+            {
+                string line = g.GetStringRepresentation();
+                outputFile.WriteLine($"{line}");
+            }
+
+        }
+
+
     }
     public void LoadGoals()
     {
-        
+        Console.Write($"What is the file name for you goal file? ");
+        string fileName = Console.ReadLine();
+        _goals.Clear();
+        string[] lines = System.IO.File.ReadAllLines(fileName);
+
+        foreach (string line in lines)
+        {
+            // bool isFirst = true;
+            string[] parts = line.Split(",");
+
+            if (int.TryParse(parts[0], out int number))
+            {
+                // isFirst = false;
+                _score = number;     
+                continue;
+            }         
+            if (parts[0] == "SimpleGoal")
+            {
+                int points = int.Parse(parts[3]);   
+                bool isComplete = bool.Parse(parts[4]);
+                SimpleGoal simpleGoal = new SimpleGoal(parts[0],parts[1], parts[2], points, isComplete);
+                string listString =  simpleGoal.GetStringRepresentation();
+                _goals.Add(simpleGoal);
+            }
+            if (parts[0] == "EternalGoal")
+            {
+                int points = int.Parse(parts[3]);
+                EternalGoal eternalGoal = new EternalGoal(parts[0],parts[1], parts[2], points);
+                _goals.Add(eternalGoal);
+            }
+            if (parts[0] == "CheckListGoal")
+            {
+                int points = int.Parse(parts[3]);
+                int bonus = int.Parse(parts[4]);
+                int target = int.Parse(parts[5]);
+                int amountCompleted = int.Parse(parts[6]);
+                CheckListGoal checkListGoal = new CheckListGoal(parts[0],parts[1], parts[2], points, bonus, target, amountCompleted);
+                _goals.Add(checkListGoal);
+            }
+            
+           
+            // SimpleGoal simpleGoal = new SimpleGoal("SimpleGoal", name, description, points);
+        }
+
+
+
     }
 
 }
