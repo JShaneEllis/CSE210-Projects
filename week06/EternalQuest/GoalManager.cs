@@ -8,6 +8,14 @@ public class GoalManager
     }
     public void Start()
     {
+        string load = "";
+                Console.Clear();
+                Console.Write($"Do you want to load your goals? ( yes or no ) ");
+                load = Console.ReadLine();
+                if (load == "yes")
+                {
+                    LoadGoals();
+                }
         Console.Clear();
         string menu = "";
         while (menu != "6")
@@ -45,6 +53,13 @@ public class GoalManager
             }
             if (menu == "6")
             {
+                string save = "";
+                Console.Write($"Do you want to save your goals? ( yes or no ) ");
+                save = Console.ReadLine();
+                if (save == "yes")
+                {
+                    SaveGoals();
+                }
                 Console.WriteLine($"\nThank you for setting goals.\n");
             }
         
@@ -139,11 +154,18 @@ public class GoalManager
         }
         Console.Write($"Which goal did you accomplish? ");
         int index = int.Parse(Console.ReadLine());
-        _goals[index - 1].RecordEvent();
-        int points = _goals[index-1].GetPoints();
-        _score += points;
-        Console.WriteLine($"Congraulations! You now have earned {points} points");
-        Console.WriteLine($" You now have {_score} points");
+        if (!_goals[index-1].IsComplete())
+        {
+            _goals[index - 1].RecordEvent();
+            int points = _goals[index-1].GetPoints();
+            _score += points;
+            Console.WriteLine($"Congraulations! You now have earned {points} points");            
+            Console.WriteLine($"You now have {_score} points");
+        }
+        else
+        {
+            Console.WriteLine($"Sorry, you have met that goal already.");
+        }
     }
     public void SaveGoals()
     {

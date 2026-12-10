@@ -12,8 +12,12 @@ public class CheckListGoal : Goal
     }
     public override void RecordEvent()
     {
-        _amountCompleted += + 1;
-        IsComplete();
+        if (_target != _amountCompleted)
+        {
+            _amountCompleted += + 1;
+            IsComplete();    
+        }
+        
     }
     public override bool IsComplete()
     {
