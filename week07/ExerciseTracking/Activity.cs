@@ -1,7 +1,7 @@
 public abstract class Activity
 {
-    protected string _activity;
-    protected string _date;
+    private string _activity;
+    private string _date;
     protected float _minutes;
     
     public Activity(string activity, string date, float minutes)
